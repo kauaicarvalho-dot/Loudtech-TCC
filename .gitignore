@@ -1,0 +1,5 @@
+/config.local.php
+*.log
+.env
+.env.*
+!/config.local.example.php

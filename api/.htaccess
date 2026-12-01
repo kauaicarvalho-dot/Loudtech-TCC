@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# /Quebra_Galho/api/health, /state, /auth/register etc. vão para o backend PHP.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L,QSA]
+
+
+<FilesMatch "^(security|validacoes|simulacao_demo)\.php$">
+    Require all denied
+</FilesMatch>
