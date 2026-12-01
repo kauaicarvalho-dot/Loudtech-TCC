@@ -1,0 +1,19 @@
+DirectoryIndex index.php index.html
+RewriteEngine On
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+# Mantém arquivos e pastas existentes funcionando normalmente.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Qualquer rota restante abre o site principal.
+RewriteRule ^ index.php [L,QSA]
+
+# Bloqueia acesso web direto a credenciais, scripts administrativos e dumps SQL.
+<FilesMatch "^(conexao\.php|config\.local(\.example)?\.php)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|env|bak|log|ini)$">
+    Require all denied
+</FilesMatch>
